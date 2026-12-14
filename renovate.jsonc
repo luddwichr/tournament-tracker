@@ -15,6 +15,14 @@
   // The cost of the narrower setting is that a PR's checks reflect its own merge base rather than the newest main,
   // which the required checks on merge still catch.
   "rebaseWhen": "conflicted",
+  // Renovate only updates direct dependencies, so a fix in a transitive one never reaches the lockfile on its own.
+  // A weekly lockfile refresh brings those fixes in, and its PR runs the same scan:deps gate as any other.
+  // Renovate has no release date for such a PR, so minimumReleaseAge would hold its stability check pending forever.
+  // npm still enforces min-release-age from .npmrc while it regenerates the lockfile, so the guard is not lost.
+  "lockFileMaintenance": {
+    "enabled": true,
+    "minimumReleaseAge": null,
+  },
   "packageRules": [
     {
       // Patch bumps are frequent and low-risk, so they share one PR instead of one each.
