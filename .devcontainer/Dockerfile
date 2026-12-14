@@ -3,7 +3,7 @@ FROM docker.io/library/debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91
 
 # https://nodejs.org/en/about/previous-releases
 # renovate: datasource=node-version depName=node
-ARG NODE_VERSION=26.13.1
+ARG NODE_VERSION=26.15.0
 # https://github.com/npm/cli/releases
 # Installed over the Node-bundled npm, because Node no longer bumps npm majors within a release line.
 # Keep in sync with engines.npm in package.json, which Renovate groups together under "npm".
