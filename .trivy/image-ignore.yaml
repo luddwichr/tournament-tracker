@@ -13,4 +13,83 @@
 #   - id: CVE-2026-12345
 #     expired_at: 2026-12-31
 
-vulnerabilities: []
+# Every entry below has its fix in trixie-security only.
+# The newest debian:trixie-slim build is from 24 November and is already the pinned digest, so a bump cannot help.
+# Renovate bumps the FROM digest once the image is rebuilt, and that clears every entry at once.
+#
+# All expiries follow the policy of debuerreotype/docker-debian-artifacts, which builds these images.
+# It promises a build at least once a month, so the next one is due by 24 December.
+# The expiry is that due date plus a week of grace.
+# See https://github.com/debuerreotype/docker-debian-artifacts#update-frequency
+#
+# None of these packages reaches the deployed artifact, which is a static PWA.
+# They sit in the container used for development.
+
+vulnerabilities:
+  # glibc in libc6 and libc-bin, installed 2.41-12+deb13u5, fixed in 2.41-12+deb13u6.
+  # The HIGH finding escalates privileges through OUTPUT_CHARSET in setuid programs.
+  # The developer user inherits its environment from the IDE and gains nothing by attacking itself.
+  # The rest are memory bugs in scanf, glob, regex and charset conversion, reachable only by local code.
+  # Local code already runs as the developer user, so they grant nothing new.
+  - id: CVE-2026-136270
+    expired_at: 2026-12-31
+  - id: CVE-2026-84243
+    expired_at: 2026-12-31
+  - id: CVE-2026-115819
+    expired_at: 2026-12-31
+  - id: CVE-2026-121757
+    expired_at: 2026-12-31
+  - id: CVE-2026-121758
+    expired_at: 2026-12-31
+  - id: CVE-2026-124024
+    expired_at: 2026-12-31
+  - id: CVE-2026-100290
+    expired_at: 2026-12-31
+  - id: CVE-2026-126765
+    expired_at: 2026-12-31
+
+  # OpenSSL in libssl3t64 and openssl-provider-legacy, installed 3.5.9-1~deb13u1, fixed in 3.5.10-1~deb13u1.
+  # Both HIGH findings exhaust memory in QUIC stream handling, and nothing in the container serves QUIC.
+  # The others are denial of service or forgery in CMS, PKCS#7, DANE, AES-SIV and TLS key shares.
+  # The system OpenSSL only backs git and curl talking to fixed hosts such as GitHub and the Node.js downloads.
+  # Node bundles its own OpenSSL, so npm, Vite and Playwright do not load this one.
+  - id: CVE-2026-107494
+    expired_at: 2026-12-31
+  - id: CVE-2026-124709
+    expired_at: 2026-12-31
+  - id: CVE-2026-35190
+    expired_at: 2026-12-31
+  - id: CVE-2026-84786
+    expired_at: 2026-12-31
+  - id: CVE-2026-95691
+    expired_at: 2026-12-31
+  - id: CVE-2026-95692
+    expired_at: 2026-12-31
+  - id: CVE-2026-107496
+    expired_at: 2026-12-31
+  - id: CVE-2026-121482
+    expired_at: 2026-12-31
+  - id: CVE-2026-84785
+    expired_at: 2026-12-31
+  - id: CVE-2026-88822
+    expired_at: 2026-12-31
+  - id: CVE-2026-88823
+    expired_at: 2026-12-31
+  - id: CVE-2026-107493
+    expired_at: 2026-12-31
+  - id: CVE-2026-120666
+    expired_at: 2026-12-31
+
+  # zstd in libzstd1, installed 1.5.7+dfsg-1, fixed in 1.5.7+dfsg-1+deb13u1.
+  # It leaks uninitialized memory into compressed output.
+  # Only apt and dpkg use this library here, and they only compress local package data.
+  - id: CVE-2026-124851
+    expired_at: 2026-12-31
+
+  # shadow in passwd and login.defs, installed 1:4.17.4-2, fixed in 1:4.17.4-2+deb13u1.
+  # The flaw lives in newuidmap and newgidmap, which rootless podman calls.
+  # Those binaries come from uidmap, which the Dockerfile installs from trixie-security at build time.
+  # A fresh build therefore already carries the fixed binaries.
+  # The passwd and login.defs packages that Trivy flags in the base image do not contain them.
+  - id: CVE-2026-135901
+    expired_at: 2026-12-31
