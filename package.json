@@ -74,7 +74,7 @@
     "npm-run-all2": "9.1.0",
     "oxfmt": "0.83.0",
     "oxlint": "1.95.0",
-    "sass-embedded": "1.108.2",
+    "sass-embedded": "1.109.0",
     "size-limit": "14.3.0",
     "typescript": "npm:@typescript/typescript6@6.0.2",
     "typescript-eslint": "8.76.0",
