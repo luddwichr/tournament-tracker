@@ -35,8 +35,6 @@ jobs:
         # zizmor: ignore[adhoc-packages] npm itself has no lockfile; pinned to engines.npm
         run: npm install -g "npm@$(node -p 'require("./package.json").engines.npm')"
       - run: npm ci
-      - name: Verify registry signatures and provenance
-        run: npm audit signatures
       - run: npm run test:mutation
       - name: Upload mutation report
         if: ${{ !cancelled() }}
