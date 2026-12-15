@@ -76,7 +76,7 @@ jobs:
         env:
           # keep in sync with SHELLCHECK_VERSION in .devcontainer/Dockerfile
           # renovate: datasource=github-releases depName=shellcheck packageName=koalaman/shellcheck
-          SHELLCHECK_VERSION: 0.11.0
+          SHELLCHECK_VERSION: 0.12.0
         run: |
           install_dir="$HOME/.shellcheck/bin"
           mkdir -p "$install_dir"
