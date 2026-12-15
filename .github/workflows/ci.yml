@@ -115,7 +115,7 @@ jobs:
         env:
           # keep in sync with HADOLINT_VERSION in .devcontainer/Dockerfile
           # renovate: datasource=github-releases depName=hadolint packageName=hadolint/hadolint
-          HADOLINT_VERSION: 2.15.1
+          HADOLINT_VERSION: 2.16.1
         run: |
           install_dir="$HOME/.hadolint/bin"
           mkdir -p "$install_dir"

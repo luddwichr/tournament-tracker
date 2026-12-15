@@ -42,7 +42,7 @@ ARG TRIVY_VERSION=0.76.2
 # https://github.com/hadolint/hadolint/releases
 # Keep in sync with HADOLINT_VERSION in .github/workflows/ci.yml.
 # renovate: datasource=github-releases depName=hadolint packageName=hadolint/hadolint
-ARG HADOLINT_VERSION=2.15.1
+ARG HADOLINT_VERSION=2.16.1
 ARG COMMAND_HISTORY_FOLDER=/commandhistory
 ARG WORKSPACE_FOLDER=/workspace
 # hadolint ignore=DL3064 # username is not sensitive here
