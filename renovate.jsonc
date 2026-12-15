@@ -45,11 +45,6 @@
       "matchDepNames": ["npm"],
     },
     {
-      "groupName": "opengrep",
-      "matchManagers": ["custom.regex"],
-      "matchDepNames": ["opengrep"],
-    },
-    {
       "groupName": "gitleaks",
       "matchManagers": ["custom.regex"],
       "matchDepNames": ["gitleaks"],

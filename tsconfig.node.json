@@ -8,6 +8,7 @@
   },
   "include": [
     "eslint.config.ts",
+    "eslint-plugins.d.ts",
     "vite.config.ts",
     "playwright.config.ts",
     "stryker.config.ts",
