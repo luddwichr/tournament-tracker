@@ -55,7 +55,7 @@
     "@stryker-mutator/vitest-runner": "10.1.1",
     "@types/node": "26.6.12",
     "@typescript/native": "npm:typescript@7.0.2",
-    "@vitejs/plugin-vue": "6.0.11",
+    "@vitejs/plugin-vue": "6.1.1",
     "@vitest/coverage-v8": "5.1.2",
     "@vue/test-utils": "2.6.0",
     "@vue/tsconfig": "0.9.1",
