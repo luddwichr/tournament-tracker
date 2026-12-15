@@ -41,7 +41,7 @@ export default defineConfig(({ command }) => ({
         // The sanitization rule guards single-pass stripping of adversarial markup.
         // It is suppressed because the input is the project's own index.html and the pattern matches a fixed marker
         // block, so there is no nesting that could hide a surviving tag.
-        // nosemgrep: opengrep.incomplete-html-sanitization
+        // eslint-disable-next-line no-restricted-syntax -- fixed marker block in our own index.html, see above
         return html.replace(/<!-- csp:start[\s\S]*?<!-- csp:end -->\n?/, '')
       },
     },

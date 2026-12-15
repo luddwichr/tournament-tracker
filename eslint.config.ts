@@ -3,7 +3,9 @@ import boundaries from 'eslint-plugin-boundaries'
 import eslint from '@eslint/js'
 import { fileURLToPath } from 'node:url'
 import globals from 'globals'
+import noUnsanitized from 'eslint-plugin-no-unsanitized'
 import oxlint from 'eslint-plugin-oxlint'
+import pluginSecurity from 'eslint-plugin-security'
 import pluginVue from 'eslint-plugin-vue'
 import pluginVueA11y from 'eslint-plugin-vuejs-accessibility'
 import { configs as sonarjsConfigs } from 'eslint-plugin-sonarjs'
@@ -15,6 +17,8 @@ export default defineConfig(
   includeIgnoreFile(gitignorePath),
   eslint.configs.recommended,
   sonarjsConfigs.recommended,
+  noUnsanitized.configs.recommended,
+  pluginSecurity.configs.recommended,
   tseslint.configs.strictTypeChecked,
   pluginVue.configs['flat/recommended'],
   pluginVueA11y.configs['flat/recommended'],
@@ -39,6 +43,33 @@ export default defineConfig(
       // every other flagged sort is over short ASCII strings where the default order is already correct.
       // The rule's real value (catching numeric `.sort()` bugs) does not apply to any sort in this codebase.
       'sonarjs/no-alphabetical-sort': 'off',
+    },
+  },
+  {
+    rules: {
+      // Stripping tags with one regex pass is incomplete sanitization.
+      // Nested input such as "<scr<script>ipt>" leaves a tag behind once the inner match is removed.
+      // The selector mirrors CodeQL's js/incomplete-multi-character-sanitization so the gap shows up at lint time.
+      // A replace inside a while or do-while loop passes, because looping until the string stops changing is the fix.
+      'no-restricted-syntax': [
+        'error',
+        {
+          message:
+            'Single-pass tag stripping can leave a tag behind. Loop until the string stabilizes, see stripTags in scripts/fetch-fifa-ranking.ts.',
+          selector:
+            'CallExpression[callee.property.name="replace"][arguments.length=2][arguments.1.value=""][arguments.0.regex.pattern=/<.*[+*].*>|>.*[+*].*</]:not(WhileStatement *, DoWhileStatement *)',
+        },
+      ],
+      // The browser app has no file system access.
+      // Every flagged call sits in a spec or a dev script and builds its path from repo constants, not from input.
+      'security/detect-non-literal-fs-filename': 'off',
+      // Every flagged lookup indexes a typed record with a typed or branded key, so TypeScript already rules out
+      // attacker-chosen property names.
+      // Prototype pollution through such a lookup is not reachable in this codebase.
+      'security/detect-object-injection': 'off',
+      // sonarjs/slow-regex covers ReDoS with an actual backtracking analysis.
+      // This rule only counts nested quantifiers, so it flags linear patterns such as /^[a-z]{2}(-[a-z]{3})?$/.
+      'security/detect-unsafe-regex': 'off',
     },
   },
   {

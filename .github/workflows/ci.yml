@@ -44,24 +44,6 @@ jobs:
       - name: Install npm pinned in engines.npm
         # zizmor: ignore[adhoc-packages] npm itself has no lockfile; pinned to engines.npm
         run: npm install -g "npm@$(node -p 'require("./package.json").engines.npm')"
-      - name: Install opengrep
-        env:
-          # keep in sync with OPENGREP_VERSION in .devcontainer/Dockerfile
-          # renovate: datasource=github-releases depName=opengrep packageName=opengrep/opengrep
-          OPENGREP_VERSION: 2.1.0
-        # Download the pinned release binary directly instead of using install.sh:
-        # the installer lists releases via the unauthenticated GitHub API, which
-        # gets rate-limited on shared runners (HTTP 403 -> "Failed to fetch
-        # available versions from GitHub").
-        run: |
-          install_dir="$HOME/.opengrep/cli/latest"
-          mkdir -p "$install_dir"
-          curl -fsSL --retry 3 --retry-all-errors \
-            -o "$install_dir/opengrep" \
-            "https://github.com/opengrep/opengrep/releases/download/v${OPENGREP_VERSION}/opengrep_linux_x86"
-          chmod +x "$install_dir/opengrep"
-          echo "$install_dir" >> "$GITHUB_PATH"
-          "$install_dir/opengrep" --version
       - name: Install gitleaks
         env:
           # keep in sync with GITLEAKS_VERSION in .devcontainer/Dockerfile

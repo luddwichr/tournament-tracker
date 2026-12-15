@@ -19,10 +19,6 @@ ARG PYTHON_VERSION=3.15.3
 # Keep in sync with @playwright/test in package.json.
 # renovate: datasource=npm depName=playwright
 ARG PLAYWRIGHT_VERSION=1.65.1
-# https://github.com/opengrep/opengrep/releases
-# Keep in sync with OPENGREP_VERSION in .github/workflows/ci.yml.
-# renovate: datasource=github-releases depName=opengrep packageName=opengrep/opengrep
-ARG OPENGREP_VERSION=2.1.0
 # https://github.com/gitleaks/gitleaks/releases
 # Keep in sync with GITLEAKS_VERSION in .github/workflows/ci.yml.
 # renovate: datasource=github-releases depName=gitleaks packageName=gitleaks/gitleaks
@@ -184,15 +180,6 @@ RUN curl -LsSf --retry 3 --retry-all-errors https://astral.sh/uv/${UV_VERSION}/i
     && sh /tmp/uv-install.sh \
     && rm /tmp/uv-install.sh \
     && uv python install ${PYTHON_VERSION} --default
-
-# Install opengrep - used for static code analysis
-# The upstream install.sh is avoided on purpose: it lists releases via the unauthenticated
-# GitHub API (rate-limited); downloading the pinned release directly avoids that.
-RUN curl -fsSL --retry 3 --retry-all-errors -o /tmp/opengrep \
-        https://github.com/opengrep/opengrep/releases/download/v${OPENGREP_VERSION}/opengrep_linux_x86 \
-    && install -Dm755 /tmp/opengrep ~/.local/bin/opengrep \
-    && rm /tmp/opengrep \
-    && opengrep --version
 
 # Install gitleaks - scans git history for committed credentials
 RUN curl -fsSL --retry 3 --retry-all-errors \

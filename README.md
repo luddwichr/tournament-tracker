@@ -42,7 +42,6 @@ gh auth login --with-token < gh-token.txt
 | `npm run lint` / `lint:fix`       | Lint with eslint + oxlint                                                                    |
 | `npm run lint:unused`             | Find unused files, exports and dependencies (knip)                                           |
 | `npm run format` / `format:check` | Format / check formatting with oxfmt                                                         |
-| `npm run scan:sast`               | Scan for security issues with opengrep (registry rulesets + `.opengrep/rules.yml`)           |
 | `npm run scan:secrets`            | Scan the full git history for committed credentials with gitleaks                            |
 | `npm run scan:shellscripts`       | Lint every shell script, including the git hooks, with shellcheck                            |
 | `npm run scan:workflows`          | Lint GitHub Actions workflows with zizmor (security) and actionlint (syntax)                 |
