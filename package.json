@@ -17,7 +17,7 @@
     "test:e2e": "playwright test",
     "lint": "oxlint --deny-warnings && eslint . --flag unstable_native_nodejs_ts_config --max-warnings 0",
     "lint:fix": "oxlint --fix && eslint . --flag unstable_native_nodejs_ts_config --fix",
-    "lint:unused": "knip",
+    "lint:unused": "knip && knip --cycles",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "size": "size-limit",
