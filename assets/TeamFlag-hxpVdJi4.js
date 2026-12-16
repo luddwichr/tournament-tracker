@@ -1,0 +1,1 @@
+import{A as e,H as t,K as n,ot as r,st as i,z as a}from"./index-CMZkHp2w.js";var o=e(t({__name:`TeamFlag`,props:{flagCode:{},size:{}},setup(e){return(t,o)=>(n(),a(`span`,{class:r([`team-flag fi`,`fi-${e.flagCode}`]),style:i({fontSize:e.size}),"aria-hidden":`true`},null,6))}}),[[`__scopeId`,`data-v-6234d9f2`]]);export{o as t};
