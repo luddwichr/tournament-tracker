@@ -102,6 +102,7 @@ export default defineConfig(
       'vue/no-content-outside-block': 'error',
       // A `defineModel` default never reaches the parent, so parent and child would disagree about the value.
       'vue/no-define-model-default': 'error',
+      'vue/no-deprecated-html-elements': 'error',
       'vue/no-negated-v-if-condition': 'error',
       'vue/no-props-shadow': 'error',
       'vue/no-ref-object-reactivity-loss': 'error',
