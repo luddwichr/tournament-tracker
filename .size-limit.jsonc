@@ -1,7 +1,10 @@
 // Bundle size budgets for `npm run size`, checked against the output of `npm run build`.
 [
   // Loaded on every page load.
-  { "name": "Entry JS", "path": "dist/assets/index-*.js", "limit": "35 KB" },
+  // It holds the Vue runtime and all other code shared by the entry, because Rolldown merges that into the entry chunk.
+  // So this is the whole JS on the critical path, and dist/index.html carries no modulepreload links.
+  // If a preloaded chunk reappears there, this budget no longer covers it.
+  { "name": "Entry JS", "path": "dist/assets/index-*.js", "limit": "50 KB" },
   // Loaded on every page load.
   { "name": "Entry CSS", "path": "dist/assets/index-*.css", "limit": "12 KB" },
   // The subset built from styles/flags.scss.
