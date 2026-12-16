@@ -1,0 +1,21 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "tags": ["-lintignore"],
+  // index.html loads the public/ scripts with plain script tags, which knip does not follow.
+  // The status line script is referenced from .claude/settings.json.
+  "entry": [
+    "public/boot-safety-net.js",
+    "public/boot-fallback-nomodule.js",
+    "public/spa-github-pages.js",
+    "public/theme-boot.js",
+    ".claude/statusline.ts",
+  ],
+  // System tools installed in CI and the devcontainer, not npm packages.
+  "ignoreBinaries": ["actionlint", "gitleaks", "hadolint", "trivy", "zizmor"],
+  // eslint-plugin-boundaries loads it by name through the import/resolver setting in eslint.config.ts.
+  "ignoreDependencies": ["eslint-import-resolver-node"],
+  // A built-in Playwright reporter name in playwright.config.ts, not a module path.
+  "ignoreUnresolved": ["failures"],
+  // knip reports circular dependencies as warnings unless told otherwise, which would not fail the gate.
+  "rules": { "cycles": "error" },
+}
