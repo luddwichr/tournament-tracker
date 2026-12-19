@@ -18,7 +18,7 @@ ARG PYTHON_VERSION=3.15.3
 # https://playwright.dev/docs/release-notes
 # Keep in sync with @playwright/test in package.json.
 # renovate: datasource=npm depName=playwright
-ARG PLAYWRIGHT_VERSION=1.65.1
+ARG PLAYWRIGHT_VERSION=1.66.1
 # https://github.com/gitleaks/gitleaks/releases
 # Keep in sync with GITLEAKS_VERSION in .github/workflows/ci.yml.
 # renovate: datasource=github-releases depName=gitleaks packageName=gitleaks/gitleaks
