@@ -30,7 +30,7 @@ ARG ZIZMOR_VERSION=1.33.1
 # https://github.com/koalaman/shellcheck/releases
 # Keep in sync with SHELLCHECK_VERSION in .github/workflows/ci.yml.
 # renovate: datasource=github-releases depName=shellcheck packageName=koalaman/shellcheck
-ARG SHELLCHECK_VERSION=0.11.0
+ARG SHELLCHECK_VERSION=0.12.0
 # https://github.com/rhysd/actionlint/releases
 # Keep in sync with ACTIONLINT_VERSION in .github/workflows/ci.yml.
 # renovate: datasource=github-releases depName=actionlint packageName=rhysd/actionlint
