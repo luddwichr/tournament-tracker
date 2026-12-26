@@ -123,8 +123,8 @@ export default defineConfig(
     },
   },
   {
-    // typescript-eslint runs plain tsc, which cannot resolve `.vue` module types
-    // (vue-tsc owns that; `npm run typecheck` covers it).
+    // typescript-eslint uses the TypeScript 6 API, which cannot resolve `.vue` module types.
+    // `npm run typecheck` covers them, because its tsc reads `.vue` files through @vue/content-mapper.
     // Every SFC import therefore surfaces as `any` or error-typed and would trip the no-unsafe-* family with false
     // positives.
     // That covers template refs, mount() in specs and createApp(App).
