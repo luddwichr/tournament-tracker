@@ -25,12 +25,6 @@
   },
   "packageRules": [
     {
-      // Patch bumps are frequent and low-risk, so they share one PR instead of one each.
-      // This rule comes first on purpose, because the dedicated groups below override it for their own packages.
-      "groupName": "patch dependencies",
-      "matchUpdateTypes": ["patch"],
-    },
-    {
       "groupName": "playwright",
       "matchPackageNames": ["playwright", "@playwright/test"],
     },
@@ -58,6 +52,13 @@
       "groupName": "trivy",
       "matchManagers": ["custom.regex"],
       "matchDepNames": ["trivy"],
+    },
+    {
+      // Minor and patch bumps share one PR, whatever package they belong to.
+      // This rule comes after the dedicated groups on purpose, because the last match sets the group name.
+      // The dedicated groups therefore only shape major updates.
+      "groupName": "minor and patch dependencies",
+      "matchUpdateTypes": ["minor", "patch"],
     },
     {
       // renovate-the-CLI ships multiple releases a day; without a schedule the
