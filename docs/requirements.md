@@ -48,7 +48,8 @@ Where the shipped code and the planning docs disagree, the **code is authoritati
 ## 2. Tech stack & conventions
 
 - **Vue 3** with the `<script setup>` Composition API, plus **Vite** and **TypeScript**.
-  TypeScript 6 and 7 run side by side, see [`docs/typescript-7-side-by-side.md`](./typescript-7-side-by-side.md).
+  TypeScript 7 checks the types, and TypeScript 6 remains for linting, see
+  [`docs/typescript-6-alias.md`](./typescript-6-alias.md).
 - **Pinia** and `pinia-plugin-persistedstate` for state.
   **Vue Router** in history mode, respecting `BASE_URL`.
 - **`vite-plugin-pwa`** with `registerType: 'prompt'` and Workbox `generateSW`.
@@ -68,7 +69,7 @@ Where the shipped code and the planning docs disagree, the **code is authoritati
 - **Non-mutating array methods only**, meaning `toSorted`, `toReversed` and `toSpliced`.
   `oxlint unicorn/no-array-sort` enforces this.
 - `docs/` holds a note file per topic that needs one, currently the PWA architecture, the tournament rules and the
-  TypeScript 6/7 side-by-side setup.
+  TypeScript 6 alias.
 
 ---
 

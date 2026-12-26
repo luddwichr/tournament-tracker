@@ -34,7 +34,7 @@ gh auth login --with-token < gh-token.txt
 | `npm run dev`                     | Start the Vite dev server                                                                    |
 | `npm run build`                   | Build for production, without a type-check. Run `typecheck` or `check:code` for that         |
 | `npm run preview`                 | Serve the production build locally                                                           |
-| `npm run typecheck`               | Type-check only, using vue-tsc (TS 6) for the app and `tsc` (TS 7) for the Vue-free projects |
+| `npm run typecheck`               | Type-check the whole project using TypeScript 7, including `.vue` files via a content mapper |
 | `npm run test:unit`               | Run unit tests (Vitest)                                                                      |
 | `npm run test:unit:coverage`      | Run unit tests with coverage                                                                 |
 | `npm run test:mutation`           | Mutation-test `src/lib` with Stryker, see [Mutation testing](#mutation-testing)              |
@@ -67,16 +67,14 @@ Static mutants, meaning mutants in code that runs at module load, are kept on pu
 full run kills.
 A few static mutants still flip between "timeout" and "survived" from run to run, so the score moves by about a point.
 
-## TypeScript 6 + 7 side-by-side
+## TypeScript 7, with TypeScript 6 for linting
 
-The `typescript` dependency is aliased to the TS 6 compatibility repackage, while TypeScript 7 is installed as
-`@typescript/native`.
-This is because typescript-eslint and vue-tsc cannot use TS 7 until it ships a programmatic API, expected in TS 7.1.
-`npm run typecheck` uses both.
-The real TS 7 (`tsc`) checks the Vue-free projects, meaning the build config and e2e.
-vue-tsc (TS 6) checks everything that touches a `.vue` SFC.
-See [`docs/typescript-7-side-by-side.md`](./docs/typescript-7-side-by-side.md) for the tracking issues, the
-`scripts/vue-tsc6.ts` workaround, and how to unwind the setup once upstream support lands.
+`npm run typecheck` runs TypeScript 7 (`tsc`) over the whole project.
+It reads `.vue` files through `@vue/content-mapper`, which is configured in `tsconfig.app.json`.
+TypeScript 7 is installed as `@typescript/native`.
+The `typescript` dependency is aliased to the TS 6 compatibility repackage, because typescript-eslint and
+eslint-plugin-sonarjs do not support TypeScript 7 yet.
+See [`docs/typescript-6-alias.md`](./docs/typescript-6-alias.md) for the details and for when the alias can go.
 
 ## Two Playwright configs
 

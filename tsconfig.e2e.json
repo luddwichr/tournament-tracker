@@ -9,7 +9,7 @@
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.e2e.tsbuildinfo",
     "types": ["vite/client", "node"]
   },
-  // Kept Vue-free on purpose so this project is type-checked by TypeScript 7 (`tsc`), not vue-tsc; see docs/typescript-7-side-by-side.md for more.
+  // The e2e suite only needs the domain layer, and the app project already checks the rest of src.
   // Don't widen this to `src/**/*.ts`/`src/**/*.vue`.
   // These are root files, not an allowlist, and tsc still follows imports transitively.
   // That is how e2e reaches src/test-support.
