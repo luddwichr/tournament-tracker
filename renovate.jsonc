@@ -61,6 +61,12 @@
       "matchUpdateTypes": ["minor", "patch"],
     },
     {
+      // Docker registries give no release date for a digest, so minimumReleaseAge would hold its update back forever.
+      // A stale base image then fails scan:image on every PR.
+      "matchDatasources": ["docker"],
+      "minimumReleaseAge": null,
+    },
+    {
       // renovate-the-CLI ships multiple releases a day; without a schedule the
       // exact pin below would otherwise get a bump PR almost every day.
       "groupName": "renovate-cli",
