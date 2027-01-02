@@ -26,7 +26,7 @@ ARG GITLEAKS_VERSION=8.30.1
 # https://github.com/zizmorcore/zizmor/releases
 # Keep in sync with ZIZMOR_VERSION in .github/workflows/ci.yml.
 # renovate: datasource=github-releases depName=zizmor packageName=zizmorcore/zizmor
-ARG ZIZMOR_VERSION=1.33.1
+ARG ZIZMOR_VERSION=1.34.0
 # https://github.com/koalaman/shellcheck/releases
 # Keep in sync with SHELLCHECK_VERSION in .github/workflows/ci.yml.
 # renovate: datasource=github-releases depName=shellcheck packageName=koalaman/shellcheck
@@ -42,7 +42,7 @@ ARG TRIVY_VERSION=0.77.0
 # https://github.com/hadolint/hadolint/releases
 # Keep in sync with HADOLINT_VERSION in .github/workflows/ci.yml.
 # renovate: datasource=github-releases depName=hadolint packageName=hadolint/hadolint
-ARG HADOLINT_VERSION=2.17.0
+ARG HADOLINT_VERSION=2.20.0
 ARG COMMAND_HISTORY_FOLDER=/commandhistory
 ARG WORKSPACE_FOLDER=/workspace
 # hadolint ignore=DL3064 # username is not sensitive here
