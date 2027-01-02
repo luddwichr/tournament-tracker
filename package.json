@@ -19,7 +19,7 @@
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "size": "size-limit",
-    "renovate:validate": "npx --yes --allow-scripts=re2,protobufjs,core-js-pure,dtrace-provider --package renovate@45.51.4 -- renovate-config-validator",
+    "renovate:validate": "npx --yes --allow-scripts=re2,protobufjs,core-js-pure,dtrace-provider --package renovate@45.61.0 -- renovate-config-validator",
     "fetch:fifa-ranking": "node scripts/fetch-fifa-ranking.ts",
     "fetch:squads": "node scripts/fetch-squads.ts",
     "scan:shellscripts": "bash scripts/scan-shellscripts.sh",
